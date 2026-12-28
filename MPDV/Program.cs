@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Forms;
-using DevExpress.LookAndFeel;
 using MPDV.Forms;
+using MPDV.Services;
 
 namespace MPDV
 {
@@ -16,8 +16,8 @@ namespace MPDV
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Thème global DevExpress : identité visuelle claire et professionnelle.
-            UserLookAndFeel.Default.SetSkinStyle("Office 2016 Colorful");
+            // Le thème initial et les thèmes sélectionnables utilisent le même service.
+            ThemeService.Apply(ThemeService.AvailableSkins[0]);
 
             using (var login = new LoginForm())
             {
