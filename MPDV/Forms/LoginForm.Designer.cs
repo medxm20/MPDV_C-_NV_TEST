@@ -44,8 +44,6 @@ namespace MPDV.Forms
             // 
             // LoginForm
             // 
-            this.Appearance.BackColor = System.Drawing.Color.White;
-            this.Appearance.Options.UseBackColor = true;
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(900, 560);
             this.Controls.Add(this.lblDemo);
@@ -67,8 +65,6 @@ namespace MPDV.Forms
             // 
             // panelBrand
             // 
-            this.panelBrand.Appearance.BackColor = System.Drawing.Color.FromArgb(25, 43, 75);
-            this.panelBrand.Appearance.Options.UseBackColor = true;
             this.panelBrand.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelBrand.Controls.Add(this.lblBrandCaption);
             this.panelBrand.Controls.Add(this.lblBrand);
@@ -81,9 +77,7 @@ namespace MPDV.Forms
             // lblBrand
             // 
             this.lblBrand.Appearance.Font = new System.Drawing.Font("Segoe UI", 30F, System.Drawing.FontStyle.Bold);
-            this.lblBrand.Appearance.ForeColor = System.Drawing.Color.White;
             this.lblBrand.Appearance.Options.UseFont = true;
-            this.lblBrand.Appearance.Options.UseForeColor = true;
             this.lblBrand.Location = new System.Drawing.Point(55, 220);
             this.lblBrand.Name = "lblBrand";
             this.lblBrand.Size = new System.Drawing.Size(151, 54);
@@ -93,9 +87,7 @@ namespace MPDV.Forms
             // lblBrandCaption
             // 
             this.lblBrandCaption.Appearance.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.lblBrandCaption.Appearance.ForeColor = System.Drawing.Color.FromArgb(190, 205, 226);
             this.lblBrandCaption.Appearance.Options.UseFont = true;
-            this.lblBrandCaption.Appearance.Options.UseForeColor = true;
             this.lblBrandCaption.Location = new System.Drawing.Point(58, 278);
             this.lblBrandCaption.Name = "lblBrandCaption";
             this.lblBrandCaption.Size = new System.Drawing.Size(211, 25);
@@ -105,9 +97,7 @@ namespace MPDV.Forms
             // lblWelcome
             // 
             this.lblWelcome.Appearance.Font = new System.Drawing.Font("Segoe UI", 23F, System.Drawing.FontStyle.Bold);
-            this.lblWelcome.Appearance.ForeColor = System.Drawing.Color.FromArgb(35, 49, 72);
             this.lblWelcome.Appearance.Options.UseFont = true;
-            this.lblWelcome.Appearance.Options.UseForeColor = true;
             this.lblWelcome.Location = new System.Drawing.Point(420, 105);
             this.lblWelcome.Name = "lblWelcome";
             this.lblWelcome.Size = new System.Drawing.Size(210, 42);
@@ -117,9 +107,7 @@ namespace MPDV.Forms
             // lblSubtitle
             // 
             this.lblSubtitle.Appearance.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSubtitle.Appearance.ForeColor = System.Drawing.Color.Gray;
             this.lblSubtitle.Appearance.Options.UseFont = true;
-            this.lblSubtitle.Appearance.Options.UseForeColor = true;
             this.lblSubtitle.Location = new System.Drawing.Point(423, 151);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(245, 23);
@@ -178,8 +166,6 @@ namespace MPDV.Forms
             // 
             // lblMessage
             // 
-            this.lblMessage.Appearance.ForeColor = System.Drawing.Color.Firebrick;
-            this.lblMessage.Appearance.Options.UseForeColor = true;
             this.lblMessage.Location = new System.Drawing.Point(423, 440);
             this.lblMessage.Name = "lblMessage";
             this.lblMessage.Size = new System.Drawing.Size(1, 16);
@@ -187,8 +173,6 @@ namespace MPDV.Forms
             // 
             // lblDemo
             // 
-            this.lblDemo.Appearance.ForeColor = System.Drawing.Color.Gray;
-            this.lblDemo.Appearance.Options.UseForeColor = true;
             this.lblDemo.Location = new System.Drawing.Point(423, 485);
             this.lblDemo.Name = "lblDemo";
             this.lblDemo.Size = new System.Drawing.Size(238, 16);
