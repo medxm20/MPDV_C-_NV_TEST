@@ -1,5 +1,4 @@
 using System;
-using System.Windows.Forms;
 using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
 using MPDV.Pages.Sales;
@@ -9,30 +8,37 @@ using MPDV.Services;
 
 namespace MPDV.Forms
 {
+    /// <summary>
+    /// النافذة الرئيسية وحاوية جميع صفحات النظام.
+    /// </summary>
     public partial class MainForm : XtraForm
     {
         public MainForm()
         {
             InitializeComponent();
-
-            // La liste est centralisée pour faciliter l'ajout de nouveaux thèmes.
-            cmbTheme.Properties.Items.AddRange(ThemeService.AvailableSkins);
-            cmbTheme.SelectedIndex = 0;
-            cmbTheme.EditValueChanged += cmbTheme_EditValueChanged;
-
-            ShowPage(new SalesPage(), "Point de vente", "VENTES");
+            InitializeThemeSelector();
+            ShowPage(new SalesPage(), "نقطة البيع", "المبيعات");
         }
 
         /// <summary>
-        /// Affiche une page dans la zone centrale de la fenêtre principale.
-        /// Aucun formulaire secondaire n'est ouvert pour la navigation.
+        /// تحميل الثيمات من خدمة مركزية حتى تتبعها كل عناصر DevExpress.
         /// </summary>
-        private void ShowPage(UserControl page, string title, string section)
+        private void InitializeThemeSelector()
+        {
+            cmbTheme.Properties.Items.AddRange(ThemeService.AvailableSkins);
+            cmbTheme.EditValue = ThemeService.AvailableSkins[0];
+            cmbTheme.EditValueChanged += cmbTheme_EditValueChanged;
+        }
+
+        /// <summary>
+        /// استبدال محتوى الحاوية دون فتح نافذة مستقلة.
+        /// </summary>
+        private void ShowPage(XtraUserControl page, string title, string section)
         {
             if (page == null)
                 return;
 
-            page.Dock = DockStyle.Fill;
+            page.Dock = System.Windows.Forms.DockStyle.Fill;
             panelContent.SuspendLayout();
             panelContent.Controls.Clear();
             panelContent.Controls.Add(page);
@@ -42,21 +48,24 @@ namespace MPDV.Forms
             lblBreadcrumb.Text = "MPDV  /  " + section;
         }
 
-        private void accordionNavigation_ElementClick(
-            object sender, ElementClickEventArgs e)
+        /// <summary>
+        /// توجيه عناصر القائمة إلى الصفحات المضمنة.
+        /// </summary>
+        private void accordionNavigation_ElementClick(object sender, ElementClickEventArgs e)
         {
+            if (e.Element == null)
+                return;
+
             switch (e.Element.Name)
             {
                 case "navSales":
-                    ShowPage(new SalesPage(), "Point de vente", "VENTES");
+                    ShowPage(new SalesPage(), "نقطة البيع", "المبيعات");
                     break;
-
                 case "navProducts":
-                    ShowPage(new ProductsPage(), "Produits", "CATALOGUE");
+                    ShowPage(new ProductsPage(), "المنتجات", "إدارة المخزون");
                     break;
-
                 case "navCategories":
-                    ShowPage(new CategoriesPage(), "Groupes & catégories", "CATALOGUE");
+                    ShowPage(new CategoriesPage(), "المجموعات والتصنيفات", "إدارة المخزون");
                     break;
             }
         }
