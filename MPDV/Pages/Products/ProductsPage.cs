@@ -1,31 +1,37 @@
 using System;
 using System.ComponentModel;
-using System.Windows.Forms;
+using DevExpress.XtraEditors;
 
 namespace MPDV.Pages.Products
 {
-    public partial class ProductsPage : UserControl
+    /// <summary>
+    /// صفحة إدارة المنتجات باستخدام عناصر DevExpress فقط.
+    /// </summary>
+    public partial class ProductsPage : XtraUserControl
     {
         private readonly BindingList<ProductRow> _products = new BindingList<ProductRow>();
 
         public ProductsPage()
         {
             InitializeComponent();
-            LoadDemoProducts();
+            LoadSampleProducts();
             gridProducts.DataSource = _products;
             ConfigureGrid();
         }
 
-        private void LoadDemoProducts()
+        /// <summary>
+        /// بيانات عرض أولية قابلة للاستبدال بمصدر البيانات الفعلي.
+        /// </summary>
+        private void LoadSampleProducts()
         {
-            _products.Add(new ProductRow { Reference = "PRD-0001", Name = "Produit exemple A", Category = "Boissons", PurchasePrice = 2.500m, SalePrice = 3.800m, Stock = 42 });
-            _products.Add(new ProductRow { Reference = "PRD-0002", Name = "Produit exemple B", Category = "Épicerie", PurchasePrice = 4.000m, SalePrice = 5.500m, Stock = 18 });
-            _products.Add(new ProductRow { Reference = "PRD-0003", Name = "Produit exemple C", Category = "Hygiène", PurchasePrice = 6.200m, SalePrice = 8.000m, Stock = 7 });
-            _products.Add(new ProductRow { Reference = "PRD-0004", Name = "Produit exemple D", Category = "Boissons", PurchasePrice = 1.100m, SalePrice = 1.800m, Stock = 95 });
+            _products.Add(new ProductRow { Reference = "PRD-0001", Name = "منتج تجريبي أ", Category = "مشروبات", PurchasePrice = 2.500m, SalePrice = 3.800m, Stock = 42 });
+            _products.Add(new ProductRow { Reference = "PRD-0002", Name = "منتج تجريبي ب", Category = "مواد غذائية", PurchasePrice = 4.000m, SalePrice = 5.500m, Stock = 18 });
+            _products.Add(new ProductRow { Reference = "PRD-0003", Name = "منتج تجريبي ج", Category = "عناية", PurchasePrice = 6.200m, SalePrice = 8.000m, Stock = 7 });
+            _products.Add(new ProductRow { Reference = "PRD-0004", Name = "منتج تجريبي د", Category = "مشروبات", PurchasePrice = 1.100m, SalePrice = 1.800m, Stock = 95 });
         }
 
         /// <summary>
-        /// Présentation et formatage de la grille DevExpress.
+        /// تنسيق أعمدة شبكة المنتجات.
         /// </summary>
         private void ConfigureGrid()
         {
@@ -33,22 +39,30 @@ namespace MPDV.Pages.Products
             viewProducts.OptionsView.ShowGroupPanel = false;
             viewProducts.OptionsView.ShowIndicator = false;
             viewProducts.OptionsView.EnableAppearanceEvenRow = true;
-            viewProducts.Columns["Reference"].Caption = "Référence";
-            viewProducts.Columns["Name"].Caption = "Désignation";
-            viewProducts.Columns["Category"].Caption = "Groupe";
-            viewProducts.Columns["PurchasePrice"].Caption = "Prix achat";
-            viewProducts.Columns["SalePrice"].Caption = "Prix vente";
-            viewProducts.Columns["Stock"].Caption = "Stock";
+            viewProducts.Columns["Reference"].Caption = "المرجع";
+            viewProducts.Columns["Name"].Caption = "اسم المنتج";
+            viewProducts.Columns["Category"].Caption = "المجموعة";
+            viewProducts.Columns["PurchasePrice"].Caption = "سعر الشراء";
+            viewProducts.Columns["SalePrice"].Caption = "سعر البيع";
+            viewProducts.Columns["Stock"].Caption = "المخزون";
             viewProducts.Columns["PurchasePrice"].DisplayFormat.FormatString = "n3";
             viewProducts.Columns["SalePrice"].DisplayFormat.FormatString = "n3";
         }
 
+        private void txtSearch_EditValueChanged(object sender, EventArgs e)
+        {
+            viewProducts.FindFilterText = txtSearch.Text;
+        }
+
         private void btnNew_Click(object sender, EventArgs e)
         {
-            DevExpress.XtraEditors.XtraMessageBox.Show("Le formulaire de création sera ajouté dans la prochaine étape.", "Produits");
+            XtraMessageBox.Show("سيتم ربط زر الإضافة بنافذة تحرير المنتج في مرحلة إدارة البيانات.", "المنتجات");
         }
     }
 
+    /// <summary>
+    /// نموذج صف المنتج.
+    /// </summary>
     public class ProductRow
     {
         public string Reference { get; set; }
