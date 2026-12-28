@@ -1,42 +1,44 @@
-# MPDV - WinForms Prototype
+# MPDV - DevExpress WinForms
 
-A clean C# Windows Forms prototype using DevExpress 17.1. This is a separate experiment from the existing WPF project.
+A C# desktop point-of-sale application built with DevExpress WinForms 17.1. This repository is a separate experiment and does not modify the existing WPF project.
 
 ## Development target
 
-- C# Windows Forms
+- Visual Studio 2015-compatible project format
 - .NET Framework 4.6.2
-- DevExpress 17.1
-- Visual Studio 2015-compatible solution/project format
+- DevExpress WinForms 17.1
+- C#
 
-## Included in this first UI prototype
+## Current interface
 
-- Login form
-- Main window with a fixed navigation sidebar and an embedded page host
-- Point of Sale page
-- Products catalogue page
-- Groups and categories page
+- DevExpress XtraForm login and main window.
+- DevExpress AccordionControl navigation.
+- DevExpress PanelControl page host; pages remain inside the main window.
+- DevExpress GridControl / GridView for tabular data.
+- DevExpress editors and buttons.
+- Central ThemeService and a theme selector in the main window.
+- Each form/page has a separate Designer file.
 
-All page views are implemented as `UserControl` instances and are displayed inside the central panel of `MainForm`. The form layout is separated into `*.Designer.cs` files so controls can be edited through the Windows Forms Designer.
+The application does not mix standard Windows Forms visual controls into its user interface. The base UserControl type is used only as a host for embedded pages.
 
 ## Open the project
 
 1. Install the .NET Framework 4.6.2 Developer Pack.
-2. Install DevExpress 17.1 WinForms components.
-3. Open `MPDV.sln` in Visual Studio.
-4. Restore/resolve the DevExpress 17.1 references from your local DevExpress installation.
-5. Build and run the solution.
+2. Install DevExpress 17.1 WinForms components, including XtraBars.
+3. Open MPDV.sln in Visual Studio 2015 or a compatible newer version.
+4. Resolve the DevExpress assembly references from the local DevExpress installation.
+5. Build and run.
 
-The project references the DevExpress 17.1 assemblies by their assembly names. They are not included in this repository and must be installed on the development machine.
+DevExpress assemblies are not included in this repository. The project has not been compiled in this environment because the licensed/local DevExpress 17.1 assemblies are unavailable here.
 
 ## Demo login
 
 - User: `admin`
 - Password: `admin123`
 
-The login and page data are currently demonstration-only. Database authentication, persistent products/categories, barcode search, and payment processing will be implemented after the visual design is reviewed.
+This is temporary demonstration authentication. Database authentication and real user permissions are not implemented yet. Product, category, and sales rows are also demonstration data.
 
-## Project structure
+## Structure
 
 ```text
 MPDV/
@@ -49,6 +51,15 @@ MPDV/
 │   ├── Sales/
 │   ├── Products/
 │   └── Categories/
+├── Services/
+│   └── ThemeService.cs
 ├── Properties/
 └── Program.cs
 ```
+
+## Next implementation stages
+
+1. Refine page layouts against the supplied UI reference.
+2. Add product/category forms and barcode search.
+3. Connect the legacy business workflow to a clean service/data layer.
+4. Add database persistence, stock movements, customers, suppliers, purchases, and payments.
