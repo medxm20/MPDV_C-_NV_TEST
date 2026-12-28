@@ -3,18 +3,17 @@ using DevExpress.LookAndFeel;
 namespace MPDV.Services
 {
     /// <summary>
-    /// Point unique de gestion de l'apparence DevExpress.
-    /// Les pages ne doivent pas définir leurs propres couleurs de fond.
+    /// Centralise l'apparence globale des contrôles DevExpress.
+    /// Les pages ne doivent pas imposer leurs propres couleurs de fond.
     /// </summary>
     public static class ThemeService
     {
         public static readonly string[] AvailableSkins =
         {
             "DevExpress Style",
-            "Office 2013",
             "Office 2010 Blue",
-            "Visual Studio 2013 Blue",
-            "Visual Studio 2013 Dark"
+            "Office 2013",
+            "Visual Studio 2013 Blue"
         };
 
         public static void Apply(string skinName)
