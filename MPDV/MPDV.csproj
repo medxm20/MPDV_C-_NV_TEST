@@ -37,9 +37,11 @@
     <Reference Include="DevExpress.Utils.v17.1" />
     <Reference Include="DevExpress.XtraEditors.v17.1" />
     <Reference Include="DevExpress.XtraGrid.v17.1" />
+    <Reference Include="DevExpress.XtraBars.v17.1" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="Services\ThemeService.cs" />
     <Compile Include="Forms\LoginForm.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Forms\LoginForm.Designer.cs"><DependentUpon>LoginForm.cs</DependentUpon></Compile>
     <Compile Include="Forms\MainForm.cs"><SubType>Form</SubType></Compile>
