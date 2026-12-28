@@ -18,7 +18,7 @@ namespace MPDV.Forms
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null)) components.Dispose();
+            if (disposing && components != null) components.Dispose();
             base.Dispose(disposing);
         }
 
@@ -45,7 +45,7 @@ namespace MPDV.Forms
             // LoginForm
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 560);
+            this.ClientSize = new System.Drawing.Size(920, 590);
             this.Controls.Add(this.lblDemo);
             this.Controls.Add(this.lblMessage);
             this.Controls.Add(this.btnLogin);
@@ -61,7 +61,7 @@ namespace MPDV.Forms
             this.MinimizeBox = false;
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "MPDV | Connexion";
+            this.Text = "MPDV | تسجيل الدخول";
             // 
             // panelBrand
             // 
@@ -69,115 +69,85 @@ namespace MPDV.Forms
             this.panelBrand.Controls.Add(this.lblBrandCaption);
             this.panelBrand.Controls.Add(this.lblBrand);
             this.panelBrand.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panelBrand.Location = new System.Drawing.Point(0, 0);
-            this.panelBrand.Name = "panelBrand";
-            this.panelBrand.Size = new System.Drawing.Size(350, 560);
+            this.panelBrand.Size = new System.Drawing.Size(350, 590);
             this.panelBrand.TabIndex = 0;
             // 
             // lblBrand
             // 
-            this.lblBrand.Appearance.Font = new System.Drawing.Font("Segoe UI", 30F, System.Drawing.FontStyle.Bold);
+            this.lblBrand.Appearance.Font = new System.Drawing.Font("Segoe UI", 32F, System.Drawing.FontStyle.Bold);
             this.lblBrand.Appearance.Options.UseFont = true;
-            this.lblBrand.Location = new System.Drawing.Point(55, 220);
-            this.lblBrand.Name = "lblBrand";
-            this.lblBrand.Size = new System.Drawing.Size(151, 54);
-            this.lblBrand.TabIndex = 0;
+            this.lblBrand.Location = new System.Drawing.Point(54, 226);
+            this.lblBrand.Size = new System.Drawing.Size(151, 57);
             this.lblBrand.Text = "MPDV";
             // 
             // lblBrandCaption
             // 
             this.lblBrandCaption.Appearance.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.lblBrandCaption.Appearance.Options.UseFont = true;
-            this.lblBrandCaption.Location = new System.Drawing.Point(58, 278);
-            this.lblBrandCaption.Name = "lblBrandCaption";
-            this.lblBrandCaption.Size = new System.Drawing.Size(211, 25);
-            this.lblBrandCaption.TabIndex = 1;
-            this.lblBrandCaption.Text = "GESTION COMMERCIALE";
+            this.lblBrandCaption.Location = new System.Drawing.Point(58, 289);
+            this.lblBrandCaption.Text = "نظام إدارة المتجر ونقاط البيع";
             // 
             // lblWelcome
             // 
             this.lblWelcome.Appearance.Font = new System.Drawing.Font("Segoe UI", 23F, System.Drawing.FontStyle.Bold);
             this.lblWelcome.Appearance.Options.UseFont = true;
-            this.lblWelcome.Location = new System.Drawing.Point(420, 105);
-            this.lblWelcome.Name = "lblWelcome";
-            this.lblWelcome.Size = new System.Drawing.Size(210, 42);
-            this.lblWelcome.TabIndex = 1;
-            this.lblWelcome.Text = "Bienvenue";
+            this.lblWelcome.Location = new System.Drawing.Point(420, 95);
+            this.lblWelcome.Text = "مرحباً بعودتك";
             // 
             // lblSubtitle
             // 
-            this.lblSubtitle.Appearance.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSubtitle.Appearance.Options.UseFont = true;
-            this.lblSubtitle.Location = new System.Drawing.Point(423, 151);
-            this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(245, 23);
-            this.lblSubtitle.TabIndex = 2;
-            this.lblSubtitle.Text = "Connectez-vous à votre espace.";
+            this.lblSubtitle.Location = new System.Drawing.Point(423, 145);
+            this.lblSubtitle.Text = "أدخل بياناتك للوصول إلى لوحة إدارة المتجر.";
             // 
             // lblUser
             // 
             this.lblUser.Appearance.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblUser.Appearance.Options.UseFont = true;
-            this.lblUser.Location = new System.Drawing.Point(423, 215);
-            this.lblUser.Name = "lblUser";
-            this.lblUser.Size = new System.Drawing.Size(118, 20);
-            this.lblUser.TabIndex = 3;
-            this.lblUser.Text = "Nom d'utilisateur";
+            this.lblUser.Location = new System.Drawing.Point(423, 208);
+            this.lblUser.Text = "اسم المستخدم";
             // 
             // txtUserName
             // 
-            this.txtUserName.Location = new System.Drawing.Point(423, 240);
-            this.txtUserName.Name = "txtUserName";
+            this.txtUserName.Location = new System.Drawing.Point(423, 235);
             this.txtUserName.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtUserName.Properties.Appearance.Options.UseFont = true;
-            this.txtUserName.Size = new System.Drawing.Size(360, 32);
+            this.txtUserName.Size = new System.Drawing.Size(390, 32);
             this.txtUserName.TabIndex = 4;
             // 
             // lblPassword
             // 
             this.lblPassword.Appearance.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblPassword.Appearance.Options.UseFont = true;
-            this.lblPassword.Location = new System.Drawing.Point(423, 295);
-            this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(91, 20);
-            this.lblPassword.TabIndex = 5;
-            this.lblPassword.Text = "Mot de passe";
+            this.lblPassword.Location = new System.Drawing.Point(423, 291);
+            this.lblPassword.Text = "كلمة المرور";
             // 
             // txtPassword
             // 
-            this.txtPassword.Location = new System.Drawing.Point(423, 320);
-            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.Location = new System.Drawing.Point(423, 318);
             this.txtPassword.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtPassword.Properties.Appearance.Options.UseFont = true;
-            this.txtPassword.Size = new System.Drawing.Size(360, 32);
+            this.txtPassword.Size = new System.Drawing.Size(390, 32);
             this.txtPassword.TabIndex = 6;
             // 
             // btnLogin
             // 
             this.btnLogin.Appearance.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnLogin.Appearance.Options.UseFont = true;
-            this.btnLogin.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
-            this.btnLogin.Location = new System.Drawing.Point(423, 382);
-            this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(360, 44);
+            this.btnLogin.Location = new System.Drawing.Point(423, 380);
+            this.btnLogin.Size = new System.Drawing.Size(390, 46);
             this.btnLogin.TabIndex = 7;
-            this.btnLogin.Text = "SE CONNECTER";
+            this.btnLogin.Text = "تسجيل الدخول";
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // lblMessage
             // 
-            this.lblMessage.Location = new System.Drawing.Point(423, 440);
-            this.lblMessage.Name = "lblMessage";
-            this.lblMessage.Size = new System.Drawing.Size(1, 16);
-            this.lblMessage.TabIndex = 8;
+            this.lblMessage.Location = new System.Drawing.Point(423, 445);
+            this.lblMessage.Text = "";
             // 
             // lblDemo
             // 
-            this.lblDemo.Location = new System.Drawing.Point(423, 485);
-            this.lblDemo.Name = "lblDemo";
-            this.lblDemo.Size = new System.Drawing.Size(238, 16);
-            this.lblDemo.TabIndex = 9;
-            this.lblDemo.Text = "Démo : admin / admin123";
+            this.lblDemo.Location = new System.Drawing.Point(423, 500);
+            this.lblDemo.Text = "بيانات تجريبية: admin / admin123";
             ((System.ComponentModel.ISupportInitialize)(this.panelBrand)).EndInit();
             this.panelBrand.ResumeLayout(false);
             this.panelBrand.PerformLayout();
