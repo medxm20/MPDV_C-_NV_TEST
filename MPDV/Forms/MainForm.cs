@@ -1,9 +1,11 @@
 using System;
 using System.Windows.Forms;
+using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
 using MPDV.Pages.Sales;
 using MPDV.Pages.Products;
 using MPDV.Pages.Categories;
+using MPDV.Services;
 
 namespace MPDV.Forms
 {
@@ -12,34 +14,56 @@ namespace MPDV.Forms
         public MainForm()
         {
             InitializeComponent();
-            ShowPage(new SalesPage(), "Point de vente", "SALES");
+
+            // La liste est centralisée pour faciliter l'ajout de nouveaux thèmes.
+            cmbTheme.Properties.Items.AddRange(ThemeService.AvailableSkins);
+            cmbTheme.SelectedIndex = 0;
+            cmbTheme.EditValueChanged += cmbTheme_EditValueChanged;
+
+            ShowPage(new SalesPage(), "Point de vente", "VENTES");
         }
 
         /// <summary>
-        /// Affiche un UserControl dans la zone centrale sans ouvrir une autre fenêtre.
+        /// Affiche une page dans la zone centrale de la fenêtre principale.
+        /// Aucun formulaire secondaire n'est ouvert pour la navigation.
         /// </summary>
         private void ShowPage(UserControl page, string title, string section)
         {
+            if (page == null)
+                return;
+
             page.Dock = DockStyle.Fill;
+            panelContent.SuspendLayout();
             panelContent.Controls.Clear();
             panelContent.Controls.Add(page);
+            panelContent.ResumeLayout();
+
             lblPageTitle.Text = title;
             lblBreadcrumb.Text = "MPDV  /  " + section;
         }
 
-        private void btnSales_Click(object sender, EventArgs e)
+        private void accordionNavigation_ElementClick(
+            object sender, AccordionControlElementClickEventArgs e)
         {
-            ShowPage(new SalesPage(), "Point de vente", "SALES");
+            switch (e.Element.Name)
+            {
+                case "navSales":
+                    ShowPage(new SalesPage(), "Point de vente", "VENTES");
+                    break;
+
+                case "navProducts":
+                    ShowPage(new ProductsPage(), "Produits", "CATALOGUE");
+                    break;
+
+                case "navCategories":
+                    ShowPage(new CategoriesPage(), "Groupes & catégories", "CATALOGUE");
+                    break;
+            }
         }
 
-        private void btnProducts_Click(object sender, EventArgs e)
+        private void cmbTheme_EditValueChanged(object sender, EventArgs e)
         {
-            ShowPage(new ProductsPage(), "Produits", "CATALOGUE");
-        }
-
-        private void btnCategories_Click(object sender, EventArgs e)
-        {
-            ShowPage(new CategoriesPage(), "Groupes & catégories", "CATALOGUE");
+            ThemeService.Apply(Convert.ToString(cmbTheme.EditValue));
         }
 
         private void btnExit_Click(object sender, EventArgs e)
