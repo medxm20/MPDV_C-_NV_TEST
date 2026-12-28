@@ -6,7 +6,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>MPDV</RootNamespace>
     <AssemblyName>MPDV</AssemblyName>
-    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
