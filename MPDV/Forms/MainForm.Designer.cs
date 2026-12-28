@@ -21,7 +21,7 @@ namespace MPDV.Forms
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null)) components.Dispose();
+            if (disposing && components != null) components.Dispose();
             base.Dispose(disposing);
         }
 
@@ -62,8 +62,9 @@ namespace MPDV.Forms
             this.Controls.Add(this.panelSidebar);
             this.MinimumSize = new System.Drawing.Size(1180, 720);
             this.Name = "MainForm";
+            this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "MPDV | Gestion commerciale";
+            this.Text = "MPDV | نظام إدارة المتجر";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             // 
             // panelSidebar
@@ -72,9 +73,8 @@ namespace MPDV.Forms
             this.panelSidebar.Controls.Add(this.accordionNavigation);
             this.panelSidebar.Controls.Add(this.btnExit);
             this.panelSidebar.Controls.Add(this.panelBrand);
-            this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panelSidebar.Name = "panelSidebar";
-            this.panelSidebar.Size = new System.Drawing.Size(255, 861);
+            this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panelSidebar.Size = new System.Drawing.Size(260, 861);
             this.panelSidebar.TabIndex = 0;
             // 
             // panelBrand
@@ -83,27 +83,21 @@ namespace MPDV.Forms
             this.panelBrand.Controls.Add(this.lblLogoCaption);
             this.panelBrand.Controls.Add(this.lblLogo);
             this.panelBrand.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelBrand.Name = "panelBrand";
-            this.panelBrand.Size = new System.Drawing.Size(255, 112);
+            this.panelBrand.Size = new System.Drawing.Size(260, 118);
             this.panelBrand.TabIndex = 0;
             // 
             // lblLogo
             // 
             this.lblLogo.Appearance.Font = new System.Drawing.Font("Segoe UI", 25F, System.Drawing.FontStyle.Bold);
             this.lblLogo.Appearance.Options.UseFont = true;
-            this.lblLogo.Location = new System.Drawing.Point(24, 18);
-            this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(128, 45);
-            this.lblLogo.TabIndex = 0;
+            this.lblLogo.Location = new System.Drawing.Point(25, 17);
+            this.lblLogo.Size = new System.Drawing.Size(90, 45);
             this.lblLogo.Text = "MPDV";
             // 
             // lblLogoCaption
             // 
-            this.lblLogoCaption.Location = new System.Drawing.Point(27, 67);
-            this.lblLogoCaption.Name = "lblLogoCaption";
-            this.lblLogoCaption.Size = new System.Drawing.Size(148, 16);
-            this.lblLogoCaption.TabIndex = 1;
-            this.lblLogoCaption.Text = "GESTION COMMERCIALE";
+            this.lblLogoCaption.Location = new System.Drawing.Point(28, 70);
+            this.lblLogoCaption.Text = "إدارة المتجر ونقاط البيع";
             // 
             // accordionNavigation
             // 
@@ -119,27 +113,27 @@ namespace MPDV.Forms
             // 
             this.navSales.Name = "navSales";
             this.navSales.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            this.navSales.Text = "Point de vente";
+            this.navSales.Text = "نقطة البيع";
             // 
             // navProducts
             // 
             this.navProducts.Name = "navProducts";
             this.navProducts.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            this.navProducts.Text = "Produits";
+            this.navProducts.Text = "المنتجات";
             // 
             // navCategories
             // 
             this.navCategories.Name = "navCategories";
             this.navCategories.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            this.navCategories.Text = "Groupes & catégories";
+            this.navCategories.Text = "المجموعات والتصنيفات";
             // 
             // btnExit
             // 
             this.btnExit.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(251, 48);
+            this.btnExit.Size = new System.Drawing.Size(256, 48);
             this.btnExit.TabIndex = 2;
-            this.btnExit.Text = "Quitter";
+            this.btnExit.Text = "تسجيل الخروج";
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
             // panelTop
@@ -150,42 +144,32 @@ namespace MPDV.Forms
             this.panelTop.Controls.Add(this.lblBreadcrumb);
             this.panelTop.Controls.Add(this.lblPageTitle);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1179, 105);
+            this.panelTop.Size = new System.Drawing.Size(1180, 112);
             this.panelTop.TabIndex = 1;
             // 
             // lblPageTitle
             // 
-            this.lblPageTitle.Appearance.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
+            this.lblPageTitle.Appearance.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
             this.lblPageTitle.Appearance.Options.UseFont = true;
             this.lblPageTitle.Location = new System.Drawing.Point(30, 15);
-            this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(150, 34);
-            this.lblPageTitle.TabIndex = 0;
-            this.lblPageTitle.Text = "Point de vente";
+            this.lblPageTitle.Size = new System.Drawing.Size(110, 36);
+            this.lblPageTitle.Text = "نقطة البيع";
             // 
             // lblBreadcrumb
             // 
-            this.lblBreadcrumb.Location = new System.Drawing.Point(33, 58);
-            this.lblBreadcrumb.Name = "lblBreadcrumb";
-            this.lblBreadcrumb.Size = new System.Drawing.Size(120, 16);
-            this.lblBreadcrumb.TabIndex = 1;
-            this.lblBreadcrumb.Text = "MPDV / VENTES";
+            this.lblBreadcrumb.Location = new System.Drawing.Point(33, 62);
+            this.lblBreadcrumb.Text = "MPDV / المبيعات";
             // 
             // lblTheme
             // 
-            this.lblTheme.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.lblTheme.Location = new System.Drawing.Point(850, 24);
-            this.lblTheme.Name = "lblTheme";
-            this.lblTheme.Size = new System.Drawing.Size(39, 16);
-            this.lblTheme.TabIndex = 2;
-            this.lblTheme.Text = "Thème";
+            this.lblTheme.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.lblTheme.Location = new System.Drawing.Point(700, 27);
+            this.lblTheme.Text = "المظهر";
             // 
             // cmbTheme
             // 
-            this.cmbTheme.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.cmbTheme.Location = new System.Drawing.Point(900, 20);
-            this.cmbTheme.Name = "cmbTheme";
+            this.cmbTheme.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.cmbTheme.Location = new System.Drawing.Point(755, 22);
             this.cmbTheme.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
                 new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             this.cmbTheme.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
@@ -200,7 +184,7 @@ namespace MPDV.Forms
             this.panelContent.Padding = new System.Windows.Forms.Padding(20);
             this.panelContent.TabIndex = 2;
             // 
-            // final layout
+            // finish
             // 
             ((System.ComponentModel.ISupportInitialize)(this.panelSidebar)).EndInit();
             this.panelSidebar.ResumeLayout(false);
