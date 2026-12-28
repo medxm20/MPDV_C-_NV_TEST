@@ -32,7 +32,6 @@ namespace MPDV.Pages.Categories
             // 
             // CategoriesPage
             // 
-            this.BackColor = System.Drawing.Color.FromArgb(244, 247, 251);
             this.Controls.Add(this.gridCategories);
             this.Controls.Add(this.panelHeader);
             this.Name = "CategoriesPage";
@@ -40,8 +39,6 @@ namespace MPDV.Pages.Categories
             // 
             // panelHeader
             // 
-            this.panelHeader.Appearance.BackColor = System.Drawing.Color.White;
-            this.panelHeader.Appearance.Options.UseBackColor = true;
             this.panelHeader.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelHeader.Controls.Add(this.btnNew);
             this.panelHeader.Controls.Add(this.lblDescription);
@@ -61,8 +58,6 @@ namespace MPDV.Pages.Categories
             // 
             // lblDescription
             // 
-            this.lblDescription.Appearance.ForeColor = System.Drawing.Color.Gray;
-            this.lblDescription.Appearance.Options.UseForeColor = true;
             this.lblDescription.Location = new System.Drawing.Point(26, 55);
             this.lblDescription.Size = new System.Drawing.Size(300, 16);
             this.lblDescription.Text = "Organisez les produits par familles et catégories.";
