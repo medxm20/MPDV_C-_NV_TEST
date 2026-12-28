@@ -1,9 +1,12 @@
 using System;
-using System.Windows.Forms;
+using DevExpress.XtraEditors;
 
 namespace MPDV.Forms
 {
-    public partial class LoginForm : DevExpress.XtraEditors.XtraForm
+    /// <summary>
+    /// شاشة الدخول المبنية بعناصر DevExpress.
+    /// </summary>
+    public partial class LoginForm : XtraForm
     {
         public LoginForm()
         {
@@ -14,20 +17,19 @@ namespace MPDV.Forms
         }
 
         /// <summary>
-        /// Connexion de démonstration temporaire.
-        /// Elle sera remplacée par l'authentification SQL dans l'étape suivante.
+        /// تحقق تجريبي مؤقت؛ سيتم استبداله بخدمة المصادقة وقاعدة البيانات.
         /// </summary>
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            if (txtUserName.Text.Trim().Equals("admin", StringComparison.OrdinalIgnoreCase)
+            if (string.Equals(txtUserName.Text.Trim(), "admin", StringComparison.OrdinalIgnoreCase)
                 && txtPassword.Text == "admin123")
             {
-                DialogResult = DialogResult.OK;
+                DialogResult = System.Windows.Forms.DialogResult.OK;
                 Close();
                 return;
             }
 
-            lblMessage.Text = "Identifiant ou mot de passe incorrect.";
+            lblMessage.Text = "اسم المستخدم أو كلمة المرور غير صحيح.";
             txtPassword.SelectAll();
             txtPassword.Focus();
         }
