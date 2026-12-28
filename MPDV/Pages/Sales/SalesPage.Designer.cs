@@ -50,7 +50,6 @@ namespace MPDV.Pages.Sales
             // 
             // SalesPage
             // 
-            this.BackColor = System.Drawing.Color.FromArgb(244, 247, 251);
             this.Controls.Add(this.panelTicket);
             this.Controls.Add(this.panelHeader);
             this.Name = "SalesPage";
@@ -58,8 +57,6 @@ namespace MPDV.Pages.Sales
             // 
             // panelHeader
             // 
-            this.panelHeader.Appearance.BackColor = System.Drawing.Color.White;
-            this.panelHeader.Appearance.Options.UseBackColor = true;
             this.panelHeader.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelHeader.Controls.Add(this.lblHint);
             this.panelHeader.Controls.Add(this.lblHeading);
@@ -79,16 +76,12 @@ namespace MPDV.Pages.Sales
             // 
             // lblHint
             // 
-            this.lblHint.Appearance.ForeColor = System.Drawing.Color.Gray;
-            this.lblHint.Appearance.Options.UseForeColor = true;
             this.lblHint.Location = new System.Drawing.Point(26, 49);
             this.lblHint.Size = new System.Drawing.Size(245, 16);
             this.lblHint.Text = "Scannez un article ou ajoutez une ligne au ticket.";
             // 
             // panelTicket
             // 
-            this.panelTicket.Appearance.BackColor = System.Drawing.Color.White;
-            this.panelTicket.Appearance.Options.UseBackColor = true;
             this.panelTicket.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelTicket.Controls.Add(this.panelSummary);
             this.panelTicket.Controls.Add(this.btnRemove);
@@ -138,8 +131,6 @@ namespace MPDV.Pages.Sales
             // 
             // panelSummary
             // 
-            this.panelSummary.Appearance.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
-            this.panelSummary.Appearance.Options.UseBackColor = true;
             this.panelSummary.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelSummary.Controls.Add(this.btnPay);
             this.panelSummary.Controls.Add(this.lblTotalValue);
@@ -155,9 +146,7 @@ namespace MPDV.Pages.Sales
             // lblTotalValue
             // 
             this.lblTotalValue.Appearance.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
-            this.lblTotalValue.Appearance.ForeColor = System.Drawing.Color.FromArgb(25, 95, 170);
             this.lblTotalValue.Appearance.Options.UseFont = true;
-            this.lblTotalValue.Appearance.Options.UseForeColor = true;
             this.lblTotalValue.Location = new System.Drawing.Point(18, 40);
             this.lblTotalValue.Size = new System.Drawing.Size(110, 34);
             this.lblTotalValue.Text = "0.000 TND";
