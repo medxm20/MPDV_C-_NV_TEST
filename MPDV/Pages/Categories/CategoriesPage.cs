@@ -1,41 +1,63 @@
 using System;
 using System.ComponentModel;
-using System.Windows.Forms;
+using DevExpress.XtraEditors;
 
 namespace MPDV.Pages.Categories
 {
-    public partial class CategoriesPage : UserControl
+    /// <summary>
+    /// صفحة المجموعات والتصنيفات.
+    /// </summary>
+    public partial class CategoriesPage : XtraUserControl
     {
         private readonly BindingList<CategoryRow> _categories = new BindingList<CategoryRow>();
 
         public CategoriesPage()
         {
             InitializeComponent();
-            LoadDemoCategories();
+            LoadSampleCategories();
             gridCategories.DataSource = _categories;
+            ConfigureGrid();
+        }
+
+        /// <summary>
+        /// بيانات توضيحية مؤقتة.
+        /// </summary>
+        private void LoadSampleCategories()
+        {
+            _categories.Add(new CategoryRow { Code = "GR-01", Name = "مشروبات", Description = "مياه وعصائر ومشروبات", ProductCount = 24 });
+            _categories.Add(new CategoryRow { Code = "GR-02", Name = "مواد غذائية", Description = "منتجات غذائية متنوعة", ProductCount = 86 });
+            _categories.Add(new CategoryRow { Code = "GR-03", Name = "عناية شخصية", Description = "منتجات النظافة والعناية", ProductCount = 31 });
+            _categories.Add(new CategoryRow { Code = "GR-04", Name = "منظفات", Description = "مواد التنظيف المنزلية", ProductCount = 19 });
+        }
+
+        /// <summary>
+        /// إعداد عرض شبكة المجموعات.
+        /// </summary>
+        private void ConfigureGrid()
+        {
             viewCategories.OptionsBehavior.Editable = false;
             viewCategories.OptionsView.ShowGroupPanel = false;
             viewCategories.OptionsView.ShowIndicator = false;
-            viewCategories.Columns["Code"].Caption = "Code";
-            viewCategories.Columns["Name"].Caption = "Nom du groupe";
-            viewCategories.Columns["Description"].Caption = "Description";
-            viewCategories.Columns["ProductCount"].Caption = "Produits";
+            viewCategories.Columns["Code"].Caption = "الرمز";
+            viewCategories.Columns["Name"].Caption = "اسم المجموعة";
+            viewCategories.Columns["Description"].Caption = "الوصف";
+            viewCategories.Columns["ProductCount"].Caption = "عدد المنتجات";
         }
 
-        private void LoadDemoCategories()
+        private void txtSearch_EditValueChanged(object sender, EventArgs e)
         {
-            _categories.Add(new CategoryRow { Code = "CAT-01", Name = "Boissons", Description = "Eaux, jus et boissons diverses", ProductCount = 24 });
-            _categories.Add(new CategoryRow { Code = "CAT-02", Name = "Épicerie", Description = "Produits alimentaires", ProductCount = 86 });
-            _categories.Add(new CategoryRow { Code = "CAT-03", Name = "Hygiène", Description = "Hygiène et soin personnel", ProductCount = 31 });
-            _categories.Add(new CategoryRow { Code = "CAT-04", Name = "Entretien", Description = "Produits d'entretien", ProductCount = 19 });
+            viewCategories.FindFilterText = txtSearch.Text;
         }
 
         private void btnNew_Click(object sender, EventArgs e)
         {
-            DevExpress.XtraEditors.XtraMessageBox.Show("La création des groupes sera activée dans la prochaine étape.", "Groupes");
+            XtraMessageBox.Show("سيتم ربط الإضافة بشاشة تحرير المجموعة في مرحلة إدارة البيانات.", "المجموعات");
         }
     }
 
+    /// <summary>
+    /// نموذج صف المجموعة.
+    /// </summary>
     public class CategoryRow
     {
         public string Code { get; set; }
