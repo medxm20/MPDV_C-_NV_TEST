@@ -5,7 +5,7 @@ A clean C# Windows Forms prototype using DevExpress 17.1. This is a separate exp
 ## Development target
 
 - C# Windows Forms
-- .NET Framework 4.7
+- .NET Framework 4.6.2
 - DevExpress 17.1
 - Visual Studio 2015-compatible solution/project format
 
@@ -21,7 +21,7 @@ All page views are implemented as `UserControl` instances and are displayed insi
 
 ## Open the project
 
-1. Install .NET Framework 4.7 Developer Pack.
+1. Install the .NET Framework 4.6.2 Developer Pack.
 2. Install DevExpress 17.1 WinForms components.
 3. Open `MPDV.sln` in Visual Studio.
 4. Restore/resolve the DevExpress 17.1 references from your local DevExpress installation.
