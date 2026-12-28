@@ -80,7 +80,7 @@ namespace MPDV.Forms
             // 
             // lblBrand
             // 
-            this.lblBrand.Appearance.Font = new System.Drawing.Font("Segoe UI",  thirty: 30F, System.Drawing.FontStyle.Bold);
+            this.lblBrand.Appearance.Font = new System.Drawing.Font("Segoe UI", 30F, System.Drawing.FontStyle.Bold);
             this.lblBrand.Appearance.ForeColor = System.Drawing.Color.White;
             this.lblBrand.Appearance.Options.UseFont = true;
             this.lblBrand.Appearance.Options.UseForeColor = true;
