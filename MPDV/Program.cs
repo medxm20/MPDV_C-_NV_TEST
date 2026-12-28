@@ -8,7 +8,7 @@ namespace MPDV
     internal static class Program
     {
         /// <summary>
-        /// Point d'entrée principal de l'application.
+        /// نقطة بدء تشغيل التطبيق.
         /// </summary>
         [STAThread]
         private static void Main()
@@ -16,15 +16,13 @@ namespace MPDV
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Le thème initial et les thèmes sélectionnables utilisent le même service.
-            ThemeService.Apply(ThemeService.AvailableSkins[0]);
+            // تطبيق المظهر قبل إنشاء أي نافذة أو عنصر DevExpress.
+            ThemeService.Apply(ThemeService.DefaultSkin);
 
-            using (var login = new LoginForm())
+            using (LoginForm login = new LoginForm())
             {
                 if (login.ShowDialog() == DialogResult.OK)
-                {
                     Application.Run(new MainForm());
-                }
             }
         }
     }
