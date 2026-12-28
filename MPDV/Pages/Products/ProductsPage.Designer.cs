@@ -35,7 +35,6 @@ namespace MPDV.Pages.Products
             // 
             // ProductsPage
             // 
-            this.BackColor = System.Drawing.Color.FromArgb(244, 247, 251);
             this.Controls.Add(this.gridProducts);
             this.Controls.Add(this.panelHeader);
             this.Name = "ProductsPage";
@@ -43,8 +42,6 @@ namespace MPDV.Pages.Products
             // 
             // panelHeader
             // 
-            this.panelHeader.Appearance.BackColor = System.Drawing.Color.White;
-            this.panelHeader.Appearance.Options.UseBackColor = true;
             this.panelHeader.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelHeader.Controls.Add(this.txtSearch);
             this.panelHeader.Controls.Add(this.btnNew);
@@ -65,8 +62,6 @@ namespace MPDV.Pages.Products
             // 
             // lblDescription
             // 
-            this.lblDescription.Appearance.ForeColor = System.Drawing.Color.Gray;
-            this.lblDescription.Appearance.Options.UseForeColor = true;
             this.lblDescription.Location = new System.Drawing.Point(26, 55);
             this.lblDescription.Size = new System.Drawing.Size(240, 16);
             this.lblDescription.Text = "Gérez votre catalogue et suivez les stocks.";
