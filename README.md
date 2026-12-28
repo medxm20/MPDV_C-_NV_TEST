@@ -1,46 +1,57 @@
-# MPDV - DevExpress WinForms
+# MPDV — DevExpress WinForms
 
-A C# desktop point-of-sale application built with DevExpress WinForms 17.1. This repository is a separate experiment and does not modify the existing WPF project.
+إعادة تأسيس واجهة نظام إدارة المتجر ونقاط البيع باستخدام DevExpress WinForms 17.1.
 
-## Development target
+## بيئة التطوير المستهدفة
 
-- Visual Studio 2015-compatible project format
-- .NET Framework 4.6.2
-- DevExpress WinForms 17.1
-- C#
+- Visual Studio 2015.
+- .NET Framework 4.6.2.
+- C# 6.
+- DevExpress WinForms 17.1.
 
-## Current interface
+## قاعدة بناء الواجهة
 
-- DevExpress XtraForm login and main window.
-- DevExpress AccordionControl navigation.
-- DevExpress PanelControl page host; pages remain inside the main window.
-- DevExpress GridControl / GridView for tabular data.
-- DevExpress editors and buttons.
-- Central ThemeService and a theme selector in the main window.
-- Each form/page has a separate Designer file.
+- النوافذ الرئيسية ترث من `XtraForm`.
+- الصفحات المضمنة ترث من `XtraUserControl`.
+- عناصر التحرير والأزرار والحاويات من `DevExpress.XtraEditors`.
+- التنقل من `DevExpress.XtraBars.Navigation.AccordionControl`.
+- الجداول من `DevExpress.XtraGrid.GridControl` و`GridView`.
+- لا تُستخدم عناصر العرض القياسية مثل Button أو TextBox أو Panel أو DataGridView في تصميم الواجهة.
+- استخدام أنواع .NET Framework مثل `DockStyle` و`RightToLeft` و`Application` يقتصر على خصائص الاستضافة والتشغيل، وليس كعناصر واجهة مرئية.
+- كل صفحة لها ملف Designer مستقل وملف Code-behind منفصل.
+- الصفحات تعرض داخل الحاوية المركزية في MainForm ولا تفتح نوافذ مستقلة عند التنقل.
+- المظهر مركزي من خلال ThemeService ويجب عدم تثبيت ألوان الخلفية والنص داخل الصفحات.
 
-The application does not mix standard Windows Forms visual controls into its user interface. The base UserControl type is used only as a host for embedded pages.
+## الصفحات الموجودة في إعادة التأسيس الحالية
 
-## Open the project
+1. تسجيل الدخول.
+2. النافذة الرئيسية والتنقل والثيمات.
+3. نقطة البيع.
+4. المنتجات.
+5. المجموعات والتصنيفات.
 
-1. Install the .NET Framework 4.6.2 Developer Pack.
-2. Install DevExpress 17.1 WinForms components, including XtraBars.
-3. Open MPDV.sln in Visual Studio 2015 or a compatible newer version.
-4. Resolve the DevExpress assembly references from the local DevExpress installation.
-5. Build and run.
+البيانات الموجودة حالياً تجريبية فقط. لم يتم ربط قاعدة البيانات أو تفعيل عمليات الحفظ الفعلية بعد.
 
-DevExpress assemblies are not included in this repository. The project has not been compiled in this environment because the licensed/local DevExpress 17.1 assemblies are unavailable here.
+## فتح المشروع
 
-## Demo login
+1. تثبيت .NET Framework 4.6.2 Developer Pack.
+2. تثبيت DevExpress WinForms 17.1 مع XtraEditors وXtraBars وXtraGrid.
+3. فتح `MPDV.sln` في Visual Studio 2015.
+4. التأكد من حل مراجع DevExpress من التثبيت المحلي.
+5. بناء المشروع وتشغيله.
 
-- User: `admin`
-- Password: `admin123`
+لا تتوفر ملفات DevExpress المرخصة في بيئة التحرير الحالية؛ لذلك لم أتمكن من إجراء Build فعلي هنا. يجب التحقق من البناء على جهازك بعد حل المراجع.
 
-This is temporary demonstration authentication. Database authentication and real user permissions are not implemented yet. Product, category, and sales rows are also demonstration data.
+## بيانات الدخول التجريبية
 
-## Structure
+- المستخدم: `admin`
+- كلمة المرور: `admin123`
 
-```text
+هذه بيانات اختبار مؤقتة وليست نظام مصادقة إنتاجياً.
+
+## تنظيم المشروع
+
+```
 MPDV/
 ├── Forms/
 │   ├── LoginForm.cs
@@ -57,9 +68,6 @@ MPDV/
 └── Program.cs
 ```
 
-## Next implementation stages
+## المرحلة التالية
 
-1. Refine page layouts against the supplied UI reference.
-2. Add product/category forms and barcode search.
-3. Connect the legacy business workflow to a clean service/data layer.
-4. Add database persistence, stock movements, customers, suppliers, purchases, and payments.
+استكمال بقية صفحات البرنامج بنفس قاعدة DevExpress، ثم إنشاء طبقة الخدمات والبيانات وربط المبيعات والمشتريات والمخزون والعملاء والموردين وقاعدة البيانات.
