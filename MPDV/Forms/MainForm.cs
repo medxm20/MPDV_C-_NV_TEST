@@ -43,7 +43,7 @@ namespace MPDV.Forms
         }
 
         private void accordionNavigation_ElementClick(
-            object sender, AccordionControlElementClickEventArgs e)
+            object sender, ElementClickEventArgs e)
         {
             switch (e.Element.Name)
             {
